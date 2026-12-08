@@ -158,7 +158,7 @@ volume_visits
 ```
 
 #2C: Correlation between wound pH and volume
-#determine pearson's coefficient
+#determine spearman's coefficient
 ```{r}
 #set variable to numeric
 V1_metadata_df$preD_pH <- as.numeric(V1_metadata_df$preD_pH) 
@@ -170,8 +170,8 @@ shapiro.test(V1_metadata_df$preD_pH)
 #shapiro-wilk normality test for volume
 shapiro.test(V1_metadata_df$postD_volume)
 
-#Pearson's correlation test
-cor <- cor.test(V1_metadata_df$preD_pH, V1_metadata_df$postD_volume, method = "pearson")
+#Spearman's correlation test
+cor <- cor.test(V1_metadata_df$preD_pH, V1_metadata_df$postD_volume, method = "spearman")
 cor
 ```
 #linear regression model
@@ -194,8 +194,9 @@ pH_volume<- ggplot(V1_metadata_df, aes(x = postD_volume, y = preD_pH)) +
   geom_smooth(method = "lm", color = "blue", se = FALSE) +
   theme_classic(base_size = 14) +
   labs(y = "Wound pH", x = "Wound Volume (cm³)")+
-  stat_cor(method = "pearson",
-    aes(label = paste(..r.label.., ..p.label.., sep = "~`,`~")))+
+  stat_cor(method = "spearman",
+           cor.coef.name = "rho",
+           p.format.style = "nejm")+
   theme(axis.text = element_text(size = 14), axis.title = element_text(size = 16), legend.text = element_text(size = 14), legend.title = element_text(size = 16))  
 pH_volume
 ```
